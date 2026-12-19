@@ -119,7 +119,7 @@ export default async function handler(req, res) {
       const phone=String(p.phone||'').trim(), phoneKey=normalizePhone(phone), email=String(p.email||'').trim().toLowerCase();
       const password=String(p.password||''), address=String(p.address||'').trim(), city=String(p.city||'').trim(), state=String(p.state||'').trim(), postalCode=String(p.postal_code||'').trim();
       const birthDate=p.birth_date ? String(p.birth_date) : null;
-      if (!firstName||!lastName||phoneKey.length<7||!email||!email.includes('@')||!address||!city||!state||!postalCode) return res.status(400).json({error:'Please complete all required account details'});
+      if (!firstName||!lastName||phoneKey.length<7||!email||!email.includes('@')) return res.status(400).json({error:'Please complete all required account details'});
       if (password.length<8) return res.status(400).json({error:'Password must be at least 8 characters'});
       if (p.terms_accepted!==true) return res.status(400).json({error:'Terms of Service and Privacy Policy acceptance is required'});
       if ((await db`SELECT 1 FROM loyalty_customer_accounts WHERE email=${email} OR phone_key=${phoneKey} LIMIT 1`).length) return res.status(409).json({error:'An account with this email or mobile number already exists'});
