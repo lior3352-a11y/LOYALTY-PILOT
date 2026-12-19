@@ -42,8 +42,8 @@ export default async function handler(req, res) {
       return res.json({ subscription, payments });
     }
     if (action === 'create_subscription') {
-      const monthlyPriceCents = Math.round(Number(p.monthly_price) * 100);
-      if (!Number.isInteger(monthlyPriceCents) || monthlyPriceCents < 100 || monthlyPriceCents > 50000) return res.status(400).json({ error: 'Choose a monthly price between $1 and $500' });
+      // Loyalty US Standard is a fixed $29/month after the free trial.
+      const monthlyPriceCents = 2900;
       const business = (await sql`SELECT id,name FROM loyalty_businesses WHERE id=${id}`).at(0);
       const subscription = await createTrial(sql, id);
       const client = stripe();
